@@ -25,5 +25,8 @@ const inPopup = ref(false);
         />
       </ProseH2>
     </UPageBody>
+    <UPageBody>
+      <AuthorizationPlayground />
+    </UPageBody>
   </UPage>
 </template>
