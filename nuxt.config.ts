@@ -6,6 +6,7 @@ export default defineNuxtConfig({
     "nuxt-auth-utils",
     "@vueuse/nuxt",
     "nuxt-authorization",
+    "@prisma/nuxt",
   ],
 
   imports: {
@@ -44,4 +45,12 @@ export default defineNuxtConfig({
     },
   },
   authorization: {},
+  vite: {
+    resolve: {
+      alias: {
+        ".prisma/client/index-browser":
+          "./node_modules/.prisma/client/index-browser.js",
+      },
+    },
+  },
 });
