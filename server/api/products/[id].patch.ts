@@ -1,4 +1,4 @@
-import type { Product } from "~~/shared/types/product";
+import type { Product } from "~~/shared/types/Product";
 import { editProduct } from "~~/shared/utils/abilities";
 
 export default defineEventHandler(async (event) => {

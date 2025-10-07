@@ -16,6 +16,7 @@ model User {
   email       String       @unique
   password    String?
   posts       Post[]
+  campaigns   Campaign[]
   credentials Credentials?
 }
 
@@ -38,4 +39,11 @@ model Post {
   published Boolean @default(false)
   author    User    @relation(fields: [authorId], references: [id])
   authorId  Int
+}
+
+model Campaign {
+  id     Int    @id @default(autoincrement())
+  user   User   @relation(fields: [userId], references: [id])
+  userId Int
+  name   String
 }

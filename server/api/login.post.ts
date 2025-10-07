@@ -14,8 +14,6 @@ const invalidCredentialsError = createError({
 });
 
 export default defineEventHandler(async (event) => {
-  const db = useDatabase();
-
   const { email, password } = await readValidatedBody(
     event,
     z.object({
@@ -24,14 +22,7 @@ export default defineEventHandler(async (event) => {
     }).parse
   );
 
-  // const user = await db.sql<{
-  //   rows: DBUser[];
-  // }>`SELECT * FROM users WHERE email = ${email}`.then(
-  //   (result) => result.rows[0]
-  // );
-
   const user = await prisma.user.findFirst({ where: { email } });
-  console.log(user);
   if (!user || !user.password) {
     throw invalidCredentialsError;
   }

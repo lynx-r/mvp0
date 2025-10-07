@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
     event,
     z.object({
       email: z.string().email(),
-      password: z.string().min(8),
+      password: z.string(),
     }).parse
   );
 
