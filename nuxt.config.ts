@@ -1,3 +1,8 @@
+import { createResolver } from "nuxt/kit";
+import path from "path";
+import { fileURLToPath } from "url";
+const resolver = createResolver(import.meta.url);
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
@@ -47,9 +52,14 @@ export default defineNuxtConfig({
   authorization: {},
   vite: {
     resolve: {
+      // external: [".prisma/client/index-browser"],
       alias: {
-        ".prisma/client/index-browser":
-          "./node_modules/.prisma/client/index-browser.js",
+        // ".prisma/client/index-browser": resolver.resolve(
+        // "./app/generated/prisma/index-browser.js"
+        // ),
+        // ".prisma/client/default": resolver.resolve(
+        // "./app/generated/prisma/default.js"
+        // ),
       },
     },
   },

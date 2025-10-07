@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 const inPopup = ref(false);
+
+usePrismaClient
 </script>
 
 <template>

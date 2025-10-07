@@ -1,33 +1,43 @@
-import { z } from 'zod'
+import { z } from "zod";
+import prisma from "../../prisma/db";
 
 interface DBUser {
-  id: number
-  email: string
-  password: string
+  id: number;
+  email: string;
+  password: string;
 }
 
 const invalidCredentialsError = createError({
   statusCode: 401,
   // This message is intentionally vague to prevent user enumeration attacks.
-  message: 'Invalid credentials',
-})
+  message: "Invalid credentials",
+});
 
 export default defineEventHandler(async (event) => {
-  const db = useDatabase()
+  const db = useDatabase();
 
-  const { email, password } = await readValidatedBody(event, z.object({
-    email: z.string().email(),
-    password: z.string().min(8),
-  }).parse)
+  const { email, password } = await readValidatedBody(
+    event,
+    z.object({
+      email: z.string().email(),
+      password: z.string().min(8),
+    }).parse
+  );
 
-  const user = await db.sql<{ rows: DBUser[] }>`SELECT * FROM users WHERE email = ${email}`.then(result => result.rows[0])
+  // const user = await db.sql<{
+  //   rows: DBUser[];
+  // }>`SELECT * FROM users WHERE email = ${email}`.then(
+  //   (result) => result.rows[0]
+  // );
 
-  if (!user) {
-    throw invalidCredentialsError
+  const user = await prisma.user.findFirst({ where: { email } });
+  console.log(user);
+  if (!user || !user.password) {
+    throw invalidCredentialsError;
   }
 
   if (!(await verifyPassword(user.password, password))) {
-    throw invalidCredentialsError
+    throw invalidCredentialsError;
   }
 
   await setUserSession(event, {
@@ -35,7 +45,7 @@ export default defineEventHandler(async (event) => {
       email,
     },
     loggedInAt: Date.now(),
-  })
+  });
 
-  return setResponseStatus(event, 201)
-})
+  return setResponseStatus(event, 201);
+});

@@ -1,15 +1,20 @@
-import { z } from 'zod'
+import { z } from "zod";
+import prisma from "~~/prisma/db";
 
 export default defineEventHandler(async (event) => {
-  const db = useDatabase()
-  const { email, password } = await readValidatedBody(event, z.object({
-    email: z.string().email(),
-    password: z.string().min(8),
-  }).parse)
+  // const db = useDatabase()
+  const { email, password } = await readValidatedBody(
+    event,
+    z.object({
+      email: z.string().email(),
+      password: z.string().min(8),
+    }).parse
+  );
 
-  const hashedPassword = await hashPassword(password)
+  const hashedPassword = await hashPassword(password);
 
-  await db.sql`INSERT INTO users(email, password) VALUES (${email}, ${hashedPassword})`
+  await prisma.user.create({ data: { email, password: hashedPassword } });
+  // await db.sql`INSERT INTO users(email, password) VALUES (${email}, ${hashedPassword})`
 
   // In real applications, you should send a confirmation email to the user before logging them in.
 
@@ -18,7 +23,7 @@ export default defineEventHandler(async (event) => {
       email,
     },
     loggedInAt: Date.now(),
-  })
+  });
 
-  return setResponseStatus(event, 201)
-})
+  return setResponseStatus(event, 201);
+});
